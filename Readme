@@ -1,0 +1,232 @@
+# Linux File & Permission Operations (README)
+
+This README explains the **entire terminal session shown in the image**, step by step. It covers **directory creation**, **file creation**, **listing files**, and **Linux file permissions using `chmod`**.
+
+---
+
+## 1. Attempting to Run a Script
+
+```bash
+$ example1.sh
+zsh: command not found: example1.sh
+```
+
+**Explanation:**
+
+* The shell cannot find or execute `example1.sh`.
+* Common reasons:
+
+  * File does not exist yet
+  * File exists but **no execute (`x`) permission**
+  * Script not run using `./example1.sh`
+
+---
+
+## 2. Creating a Project Directory
+
+```bash
+$ mkdir demolab1
+$ ls
+demolab1
+$ cd demolab1
+```
+
+**Explanation:**
+
+* `mkdir` creates a new directory
+* `cd` moves into that directory
+
+---
+
+## 3. Creating Multiple Directories
+
+```bash
+$ mkdir A B C
+$ ls
+A  B  C
+```
+
+**Explanation:**
+
+* Creates three directories at once: `A`, `B`, and `C`
+
+---
+
+## 4. Viewing Directory Permissions
+
+```bash
+$ ls -l
+```
+
+Output (simplified):
+
+```text
+drwxrwxr-x 2 labex labex A
+drwxrwxr-x 2 labex labex B
+drwxrwxr-x 2 labex labex C
+```
+
+### Permission Breakdown
+
+```
+d rwx rwx r-x
+│ │   │   │
+│ │   │   └─ Others: read & execute
+│ │   └──── Group: read, write, execute
+│ └──────── Owner: read, write, execute
+└────────── Directory
+```
+
+---
+
+## 5. Creating Files
+
+```bash
+$ touch example.sh
+$ touch example.txt
+$ touch example1.txt
+```
+
+**Explanation:**
+
+* `touch` creates empty files
+
+```bash
+$ ls -l
+```
+
+Output:
+
+```text
+-rw-rw-r-- example.sh
+-rw-rw-r-- example.txt
+-rw-rw-r-- example1.txt
+```
+
+### File Permission Meaning
+
+```
+- rw- rw- r--
+│ │    │    │
+│ │    │    └─ Others: read only
+│ │    └──── Group: read & write
+│ └──────── Owner: read & write
+└────────── Regular file
+```
+
+❌ No execute permission → cannot run as a script
+
+---
+
+## 6. Adding Execute Permission
+
+```bash
+$ chmod +x example1.txt
+$ ls -l
+```
+
+Output:
+
+```text
+-rwxrwxr-x example1.txt
+```
+
+**Explanation:**
+
+* `+x` adds execute permission to **user, group, and others**
+* File becomes executable
+
+---
+
+## 7. Removing Write Permission
+
+```bash
+$ chmod -w example1.txt
+$ ls -l
+```
+
+Output:
+
+```text
+-r-xr-xr-x example1.txt
+```
+
+**Explanation:**
+
+* Write permission removed for everyone
+* File is **read-only and executable**
+
+---
+
+## 8. Setting Permissions Using Numbers (Octal Mode)
+
+```bash
+$ chmod 777 example1.txt
+$ ls -l
+```
+
+Output:
+
+```text
+-rwxrwxrwx example1.txt
+```
+
+### Meaning of `777`
+
+| Digit | Permission                         |
+| ----- | ---------------------------------- |
+| 7     | read (4) + write (2) + execute (1) |
+| 7     | same for group                     |
+| 7     | same for others                    |
+
+⚠️ **Warning:** `777` gives full access to everyone and is unsafe in production systems.
+
+---
+
+## 9. Symbolic vs Numeric Permissions
+
+### Symbolic Mode
+
+```bash
+chmod +x file
+chmod -w file
+chmod u+x file
+```
+
+### Numeric Mode
+
+```bash
+chmod 755 file
+chmod 644 file
+chmod 777 file
+```
+
+---
+
+## 10. Why the Script Failed Initially
+
+The script did not run because:
+
+* It had **no execute permission**
+* OR it was not executed using `./`
+
+### Correct Way to Run a Script
+
+```bash
+chmod +x example1.sh
+./example1.sh
+```
+
+---
+
+## Key Takeaways
+
+* `ls -l` shows permissions
+* `chmod` controls access
+* Directories require execute permission to access
+* Never use `777` unless absolutely required
+* Scripts must be executable and run with `./`
+
+---
+
+✅ This README fully represents and explains everything shown in the terminal image.
